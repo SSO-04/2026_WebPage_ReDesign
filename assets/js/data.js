@@ -3,9 +3,9 @@
   var brands = {
     novan:    { key: 'novan',    name: 'NØVAN',    no: 1, theme: 'novan',    dot: '#3b3b39', concept: 'Quiet Structure',    desc: '도시적 미니멀리즘',          page: 'brand-novan.html' },
     meria:    { key: 'meria',    name: 'MÉRIA',    no: 2, theme: 'meria',    dot: '#a9cde3', concept: 'Everyday Escape',    desc: '여유로운 리조트 무드',        page: 'brand-meria.html' },
-    silt:     { key: 'silt',     name: 'SILT',     no: 3, theme: 'silt',     dot: '#56603c', concept: 'Made to Move',       desc: '자연과 기능성의 워크웨어',    page: null },
-    verase:   { key: 'verase',   name: 'VÉRASE',   no: 4, theme: 'verase',   dot: '#bde6ff', concept: 'Future After Dark',  desc: '차갑고 실험적인 퓨처리즘',    page: null },
-    florenne: { key: 'florenne', name: 'FLORÉNNE', no: 5, theme: 'florenne', dot: '#6f2035', concept: 'Softness as Form',   desc: '꽃을 담은 섬세한 아트웨어',   page: null }
+    silt:     { key: 'silt',     name: 'SILT',     no: 3, theme: 'silt',     dot: '#56603c', concept: 'Made to Move',       desc: '자연과 기능성의 워크웨어',    page: 'brand-silt.html' },
+    verase:   { key: 'verase',   name: 'VÉRASE',   no: 4, theme: 'verase',   dot: '#bde6ff', concept: 'Future After Dark',  desc: '차갑고 실험적인 퓨처리즘',    page: 'brand-verase.html' },
+    florenne: { key: 'florenne', name: 'FLORÉNNE', no: 5, theme: 'florenne', dot: '#6f2035', concept: 'Softness as Form',   desc: '꽃을 담은 섬세한 아트웨어',   page: 'brand-florenne.html' }
   };
 
   var COLORS = {
