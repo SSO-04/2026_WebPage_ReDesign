@@ -95,8 +95,8 @@ a.btn-solid:hover,button.btn-solid:hover{background:transparent;color:var(--ink)
 
 /* products */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 72px)/4)),1fr));gap:48px 24px}
-.prod{display:flex;flex-direction:column;gap:12px;text-align:left;width:100%}
-.prod .info{display:flex;flex-direction:column;gap:8px}
+.prod{display:flex;flex-direction:column;gap:0;text-align:left;width:100%;background:var(--surface);color:var(--ink)}
+.prod .info{display:flex;flex-direction:column;gap:8px;padding:12px 12px 16px}
 .prod .nm{font-size:12px;line-height:18px}
 .prod .pr{font-size:12px;line-height:18px;color:var(--muted)}
 .prod:hover .nm{text-decoration:underline}
@@ -262,6 +262,7 @@ a.btn-solid:hover,button.btn-solid:hover{background:transparent;color:var(--ink)
 /* hero as image slot */
 .hero{background-size:cover;background-position:center}
 .hero.has-img .note{display:none}
+.hero.has-img #hero-file{display:none}
 
 /* ---------- brand index page ---------- */
 .bidx{background:var(--surface);color:var(--ink);padding:96px var(--m);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 96px;scroll-margin-top:72px}

@@ -9,7 +9,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function won(n) { return 'KRW ' + Number(n).toLocaleString('ko-KR'); }
+  function won(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   VA.esc = esc; VA.won = won; VA.$ = $; VA.$$ = $$;
@@ -202,7 +202,7 @@
   /* ---------- product card ---------- */
   VA.card = function (p, o) {
     o = o || {};
-    var tint = o.theme ? ' data-theme="' + o.theme + '"' : '';
+    var tint = ' data-theme="' + (o.theme || p.brand) + '"';
     var nm = VA.brands[p.brand].name;
     return '<button class="prod" data-pid="' + p.id + '"' + tint + '>' +
       '<div class="ph r34" data-img="images/products/' + p.id + '"><span class="t">PRODUCT · 3:4</span></div>' +
