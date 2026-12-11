@@ -9,8 +9,8 @@
   var SIZES = ['XS', 'S', 'M', 'L', 'XL', 'ONE SIZE'];
   var SORTS = [['newest', 'NEWEST'], ['low', 'PRICE LOW → HIGH'], ['high', 'PRICE HIGH → LOW']];
   var TILES = [
-    { brand: 'novan', note: 'NØVAN LOOK 01 — 콘크리트 계단, 직선 구도, 낮은 채도', title: 'NØVAN — Quiet Structure', img: 'images/novan_lookbook_01', file: 'NOVAN_LOOKBOOK_01' },
-    { brand: 'meria', note: 'MÉRIA LOOK 01 — 테라스, 자연광, 바람에 움직이는 린넨', title: 'MÉRIA — Everyday Escape', img: 'images/meria_lookbook_01', file: 'MERIA_LOOKBOOK_01' }
+    { brand: 'novan', note: 'NØVAN LOOK 01 — 콘크리트 계단, 직선 구도, 낮은 채도', title: 'NØVAN — Quiet Structure', img: 'images/novan_lookbook_02', file: 'NOVAN_LOOKBOOK_01' },
+    { brand: 'meria', note: 'MÉRIA LOOK 01 — 테라스, 자연광, 바람에 움직이는 린넨', title: 'MÉRIA — Everyday Escape', img: 'images/meria_lookbook_02', file: 'MERIA_LOOKBOOK_01' }
   ];
 
   var SCOPE = document.body.getAttribute('data-scope') || 'all';

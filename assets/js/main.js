@@ -46,6 +46,8 @@
     cta.textContent = h.cta;
     tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     cur = i;
+    var tb = VA.$('.htabs');
+    if (tb && tb.scrollWidth > tb.clientWidth) tb.scrollTo({ left: Math.max(0, tabs[i].offsetLeft - 24), behavior: 'smooth' });
     VA.hydrate(hero.parentNode);
   }
   var cur = 0;

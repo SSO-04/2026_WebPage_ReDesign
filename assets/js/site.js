@@ -18,6 +18,15 @@
      Any element with data-img="images/name" shows images/name.jpg|png|webp when the file exists.
      Without a file, the tinted placeholder (and its caption) stays. */
   var EXT = ['jpg', 'png', 'webp'];
+  /* 사진마다 자를 때 지킬 기준점(모델이 있는 쪽). 지정이 없으면 종류별 기본값을 씁니다. */
+  var FOCUS = { novan_hero_01: '86% 50%', meria_hero_01: '40% 30%' };
+  function focusOf(base) {
+    var n = base.split('/').pop();
+    if (FOCUS[n]) return FOCUS[n];
+    if (/_lookbook_/.test(n)) return '50% 15%';
+    if (/_detail_/.test(n)) return '50% 35%';
+    return 'center';
+  }
   function loadSlot(el) {
     var base = el.getAttribute('data-img');
     if (!base || el.__slot) return;
@@ -28,6 +37,7 @@
       var img = new Image();
       img.onload = function () {
         el.style.backgroundImage = 'url("' + url + '")';
+        el.style.backgroundPosition = focusOf(base);
         el.classList.add('has-img');
       };
       img.onerror = function () { tryNext(i + 1); };
@@ -44,7 +54,7 @@
   function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
   function cartCount() { return cart.reduce(function (a, l) { return a + l.qty; }, 0); }
   function cartTotal() { return cart.reduce(function (a, l) { return a + l.qty * VA.byId[l.id].price; }, 0); }
-  function syncBadge() { $$('[data-cart-count]').forEach(function (b) { b.textContent = cartCount(); }); }
+  function syncBadge() { $$('[data-cart-count]').forEach(function (b) { var n = cartCount(); b.textContent = n; b.classList.toggle('zero', n === 0); }); }
   VA.addToCart = function (id, size) {
     var f = cart.filter(function (l) { return l.id === id && l.size === size; })[0];
     if (f) f.qty += 1; else cart.push({ id: id, size: size, qty: 1 });
@@ -244,7 +254,26 @@
     var s = e.target.closest('[data-soon]');
     if (s) { e.preventDefault(); toast(s.getAttribute('data-soon')); }
   });
+  /* ---------- 모바일 메뉴 ---------- */
+  function initMenu() {
+    var h = document.querySelector('.hdr'), nav = h && h.querySelector('nav');
+    if (!h || !nav) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'hbtn menu-btn'; b.textContent = 'MENU';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'nav-panel');
+    nav.id = 'nav-panel'; h.insertBefore(b, h.firstChild);
+    var ex = document.createElement('div'); ex.className = 'menu-extra';
+    var btns = h.querySelectorAll('.hdr-r .hbtn');
+    [1, 3].forEach(function (i) { if (btns[i]) ex.appendChild(btns[i].cloneNode(true)); });
+    nav.appendChild(ex);
+    function set(o) { h.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? 'CLOSE' : 'MENU'; }
+    b.addEventListener('click', function () { set(!h.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 820) set(false); });
+  }
   document.addEventListener('DOMContentLoaded', function () {
+    initMenu();
     syncBadge();
     VA.hydrate(document);
     $$('.hscroll').forEach(VA.slider);
