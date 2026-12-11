@@ -310,3 +310,10 @@ a.btn-solid:hover,button.btn-solid:hover{background:transparent;color:var(--ink)
   .htabs::-webkit-scrollbar{display:none}
   .htabs button{flex:0 0 132px}
 }
+
+/* first view: hero (+ tabs) fills exactly one screen below the announce bar and header */
+:root{--chrome:108px}
+@media (max-width:820px){:root{--chrome:92px}}
+section[aria-label="Hero Visual"]{display:flex;flex-direction:column;min-height:calc(100vh - var(--chrome));min-height:calc(100svh - var(--chrome))}
+section[aria-label="Hero Visual"]>.hero{flex:1 1 auto;min-height:520px}
+.bhero{min-height:max(560px,calc(100vh - var(--chrome) - var(--crumb,62px)));min-height:max(560px,calc(100svh - var(--chrome) - var(--crumb,62px)))}
